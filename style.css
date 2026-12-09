@@ -1,20 +1,34 @@
+
+/* Variáveis de cores e fonte */
+:root {
+  --cor-primaria: #102a43;
+  --cor-secundaria: #54d6c7;
+  --cor-fundo: #f3f6fa;
+  --cor-texto: #172638;
+  --cor-contraste: #ffffff;
+  --cor-botao: #087e8b;
+  --cor-destaque: #183C63;
+  --fonte-texto: Arial, Helvetica, sans-serif;
+}
+
 /* Estilos gerais */
 * {
   box-sizing: border-box;
+  transition: background-color 0.3s ease;
 }
 
 body {
   margin: 0;
   max-width: 100vw;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #172638;
-  background-color: #f3f6fa;
+  font-family: var(--fonte-texto);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
   line-height: 1.6;
 }
 
 .cabecalho {
-  background-color: #102a43;
-  color: #ffffff;
+  background-color: var(--cor-primaria);
+  color: var(--cor-contraste);
   padding: 18px 5%;
 }
 
@@ -28,7 +42,7 @@ body {
 }
 
 .logo {
-  color: #ffffff;
+  color: var(--cor-contraste);
   text-decoration: none;
   font-size: 1.5rem;
   font-weight: 800;
@@ -36,7 +50,7 @@ body {
 }
 
 .logo span {
-  color: #54d6c7;
+  color: var(--cor-secundaria);
 }
 
 nav {
@@ -45,13 +59,13 @@ nav {
 }
 
 nav a {
-  color: #ffffff;
+  color: var(--cor-contraste);
   text-decoration: none;
   font-weight: 600;
 }
 
 nav a:hover {
-  color: #54d6c7;
+  color: var(--cor-secundaria);
 }
 
 .apresentacao {
@@ -61,7 +75,7 @@ nav a:hover {
 }
 
 .apresentacao .etiqueta {
-  color: #087e8b;
+  color: var(--cor-botao);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 2px;
@@ -70,7 +84,7 @@ nav a:hover {
 .apresentacao h1 {
   max-width: 760px;
   margin: 10px auto;
-  color: #102a43;
+  color: var(--cor-primaria);
   font-size: clamp(2rem, 5vw, 3.2rem);
   line-height: 1.15;
 }
@@ -81,7 +95,7 @@ nav a:hover {
   color: #526579;
 }
 
-/* O main é o container pai que organiza os cards */
+/* Container dos cards */
 main {
   display: flex;
   flex-wrap: wrap;
@@ -89,21 +103,26 @@ main {
   padding: 28px 5%;
 }
 
-/* Cada article é um card horizontal que ocupa toda a linha */
+/* Cards das postagens */
 article {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
   text-align: left;
-  border: 1px solid #183C63;
+  border: 2px solid var(--cor-destaque);
   margin: 0;
   gap: 24px;
   padding: 20px;
   flex: 1 1 100%;
-  background-color: #ffffff;
+  background-color: var(--cor-contraste);
   border-radius: 12px;
-  box-shadow: 0 5px 18px rgba(16, 42, 67, 0.07);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+article:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
 }
 
 article img {
@@ -119,7 +138,7 @@ article img {
 }
 
 .categoria {
-  color: #087e8b;
+  color: var(--cor-botao);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 1px;
@@ -127,7 +146,7 @@ article img {
 
 article h2 {
   margin: 6px 0 10px;
-  color: #102a43;
+  color: var(--cor-primaria);
   line-height: 1.25;
 }
 
@@ -139,8 +158,8 @@ article p {
 .botao {
   display: inline-block;
   padding: 9px 16px;
-  color: #ffffff;
-  background-color: #087e8b;
+  color: var(--cor-contraste);
+  background-color: var(--cor-botao);
   text-decoration: none;
   border-radius: 6px;
   font-weight: 700;
@@ -160,7 +179,7 @@ article p {
 
 .sobre h2 {
   margin-top: 0;
-  color: #102a43;
+  color: var(--cor-primaria);
 }
 
 .sobre p {
@@ -171,12 +190,90 @@ article p {
 
 footer {
   padding: 18px;
-  background-color: #102a43;
-  color: #ffffff;
+  background-color: var(--cor-primaria);
+  color: var(--cor-contraste);
   text-align: center;
 }
 
-/* Em telas menores, os elementos do post ficam empilhados para facilitar a leitura */
+/* Botão de alternar tema */
+.btn-tema-escuro {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  font-size: 32px;
+  padding: 12px;
+  background-color: var(--cor-primaria);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Botão de voltar ao topo */
+.btn-voltar-topo {
+  position: fixed;
+  bottom: 16px;
+  right: 90px;
+  font-size: 28px;
+  padding: 12px;
+  background-color: var(--cor-botao);
+  color: var(--cor-contraste);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Tema escuro */
+.tema-escuro {
+  --cor-primaria: #0b1726;
+  --cor-secundaria: #54d6c7;
+  --cor-fundo: #172638;
+  --cor-texto: #e8eef5;
+  --cor-contraste: #22364d;
+  --cor-botao: #087e8b;
+  --cor-destaque: #54d6c7;
+}
+
+.tema-escuro a {
+  color: var(--cor-secundaria);
+}
+
+.tema-escuro p {
+  color: var(--cor-texto);
+}
+
+.tema-escuro header p {
+  color: var(--cor-contraste);
+}
+
+.tema-escuro .apresentacao {
+  background: linear-gradient(135deg, #172638, #22364d);
+}
+
+.tema-escuro .apresentacao h1,
+.tema-escuro .sobre h2,
+.tema-escuro article h2 {
+  color: var(--cor-texto);
+}
+
+.tema-escuro .sobre {
+  background-color: #22364d;
+}
+
+.tema-escuro article {
+  box-shadow: 0 2px 6px rgba(150, 190, 255, 0.25);
+}
+
+.tema-escuro article:hover {
+  box-shadow: 0 6px 14px rgba(150, 190, 255, 0.45);
+}
+
+.tema-escuro .btn-tema-escuro {
+  background-color: var(--cor-secundaria);
+}
+
+/* Ajustes para telas menores */
 @media (max-width: 650px) {
   .cabecalho-conteudo {
     flex-direction: column;
